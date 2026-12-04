@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth max-w-full overflow-x-clip">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pet Dreams | Centro de Estética e Consultório Veterinário • Nova Mutum - MT</title>
+  <meta name="description" content="Pet Dreams Centro de Estética e Consultório Veterinário em Nova Mutum - MT. Banho, tosa, loja pet e atendimento veterinário com a MV Tatiana Lima (CRMV-MT 5434)." />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Pet Dreams" />
+  <meta property="og:title" content="Pet Dreams | Centro de Estética e Consultório Veterinário" />
+  <meta property="og:description" content="Banho, tosa, loja e saúde animal em Nova Mutum - MT. MV Tatiana Lima CRMV-MT 5434." />
+  <meta property="og:image" content="logo1.jpg" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Fredoka (amigável/pet) + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Fredoka"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFFBF6',
+            peach: '#FFF2E4',
+            petorange: '#F47920',
+            petorangeDark: '#D9620E',
+            petblue: '#0E5A8A',
+            petblueDark: '#093F63',
+            petgold: '#C59B5F',
+            ink: '#1E242B',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html, body {
+      background-color: #FFFBF6;
+      color: #1E242B;
+      max-width: 100%;
+      width: 100%;
+      overflow-x: clip;
+      touch-action: pan-y;
+      overscroll-behavior-x: none;
+    }
+
+    section[id], footer[id] {
+      scroll-margin-top: 132px;
+    }
+
+    @media (min-width: 1024px) {
+      section[id], footer[id] {
+        scroll-margin-top: 96px;
+      }
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Botão principal laranja Pet Dreams */
+    .btn-pet {
+      background: linear-gradient(135deg, #FF8E3C 0%, #F47920 60%, #D9620E 100%);
+      color: #FFFFFF;
+      box-shadow: 0 12px 28px -10px rgba(244, 121, 32, 0.65);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-pet:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px -8px rgba(244, 121, 32, 0.8);
+      filter: brightness(1.04);
+    }
+
+    /* Botão azul veterinário */
+    .btn-pet-blue {
+      background: linear-gradient(135deg, #1672AC 0%, #0E5A8A 65%, #093F63 100%);
+      color: #FFFFFF;
+      box-shadow: 0 12px 28px -10px rgba(14, 90, 138, 0.55);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-pet-blue:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px -8px rgba(14, 90, 138, 0.72);
+    }
+
+    /* Animação dos pets correndo na pista */
+    @keyframes petRunAcross {
+      0% {
+        transform: translateX(-180px);
+      }
+      100% {
+        transform: translateX(calc(100vw + 180px));
+      }
+    }
+
+    @keyframes petRunReverse {
+      0% {
+        transform: translateX(calc(100vw + 180px)) scaleX(-1);
+      }
+      100% {
+        transform: translateX(-180px) scaleX(-1);
+      }
+    }
+
+    @keyframes petBounce {
+      0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+      }
+      50% {
+        transform: translateY(-7px) rotate(4deg);
+      }
+    }
+
+    @keyframes tailWag {
+      0%, 100% {
+        transform: rotate(-14deg);
+      }
+      50% {
+        transform: rotate(18deg);
+      }
+    }
+
+    @keyframes pawTrailFade {
+      0% {
+        opacity: 0.42;
+        transform: translate(-50%, -50%) scale(0.75) rotate(var(--paw-angle, 0deg));
+      }
+      60% {
+        opacity: 0.22;
+        transform: translate(-50%, -50%) scale(1) rotate(var(--paw-angle, 0deg));
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.85) rotate(var(--paw-angle, 0deg));
+      }
+    }
+
+    .pet-runner-dog {
+      animation: petRunAcross 15s linear infinite;
+    }
+    .pet-runner-cat {
+      animation: petRunAcross 15s linear infinite;
+      animation-delay: -1.5s;
+    }
+    .pet-runner-dog-alt {
+      animation: petRunReverse 18s linear infinite;
+    }
+    .pet-runner-cat-alt {
+      animation: petRunReverse 18s linear infinite;
+      animation-delay: -1.8s;
+    }
+    .pet-sprite-bounce {
+      animation: petBounce 0.46s ease-in-out infinite;
+    }
+    .pet-sprite-bounce-delayed {
+      animation: petBounce 0.42s ease-in-out infinite;
+      animation-delay: 0.16s;
+    }
+    .pet-tail {
+      transform-origin: left center;
+      animation: tailWag 0.3s ease-in-out infinite;
+    }
+
+    /* Patinhas que surgem ao passar o mouse / tocar */
+    .trail-paw {
+      position: fixed;
+      pointer-events: none;
+      z-index: 55;
+      animation: pawTrailFade 1.25s ease-out forwards;
+    }
+
+    /* Card interativo suave */
+    .pet-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(244, 121, 32, 0.16);
+      box-shadow: 0 14px 36px -18px rgba(14, 90, 138, 0.22);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .pet-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(244, 121, 32, 0.5);
+      box-shadow: 0 22px 44px -16px rgba(244, 121, 32, 0.28);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-petorange selection:text-white max-w-full overflow-x-clip">
+
+  <!-- ==================== NAVBAR FIXA ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-xl border-b border-petorange/15">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+
+      <!-- Logo Pet Dreams -->
+      <a href="#inicio" class="flex items-center gap-2.5 group focus:outline-none shrink-0">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl border border-petorange/30 bg-cream flex items-center justify-center overflow-hidden shadow-sm shrink-0">
+          <img src="logo1.jpg"
+               alt="Logo Pet Dreams"
+               onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+               class="w-full h-full object-cover" />
+          <span class="hidden font-display font-bold text-sm text-petorange">PD</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-sm sm:text-lg text-petorange leading-none whitespace-nowrap">
+            Pet <span class="text-petblue">Dreams</span>
+          </span>
+          <span class="text-[9px] sm:text-[11px] font-medium text-ink/60 mt-1 leading-none whitespace-nowrap">
+            Estética &amp; Veterinária
+          </span>
+        </div>
+      </a>
+
+      <!-- Menu Desktop -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-ink/80">
+        <a href="#servicos" class="hover:text-petorange transition-colors">Serviços</a>
+        <a href="#historia-tati" class="hover:text-petorange transition-colors">Dra. Tatiana Lima</a>
+        <a href="#materia-live" class="hover:text-petorange transition-colors">Portal Live</a>
+        <a href="#premio" class="hover:text-petorange transition-colors">TOP Empresarial</a>
+        <a href="#horarios" class="hover:text-petorange transition-colors">Horários</a>
+        <a href="#localizacao" class="hover:text-petorange transition-colors">Contato &amp; Local</a>
+      </nav>
+
+      <!-- Ações Rápidas -->
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="https://www.instagram.com/petdreamsmutum/"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Instagram Pet Dreams"
+           title="@petdreamsmutum"
+           class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-petblue/20 bg-cream hover:border-petorange hover:text-petorange text-petblue flex items-center justify-center transition-all">
+          <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+
+        <a href="https://wa.me/5565996843809?text=Ol%C3%A1%2C%20Pet%20Dreams!%20Gostaria%20de%20agendar%20um%20atendimento%20para%20o%20meu%20pet."
+           target="_blank" rel="noopener noreferrer"
+           class="btn-pet px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+          <span>Agendar</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Barra de progresso -->
+    <div class="w-full h-[3px] bg-peach overflow-hidden">
+      <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-petblue via-petorange to-amber-400 transition-[width] duration-75"></div>
+    </div>
+  </header>
+
+  <!-- ==================== ABAS RÁPIDAS MOBILE ==================== -->
+  <div class="lg:hidden fixed top-16 inset-x-0 z-40 bg-cream/95 backdrop-blur-md border-b border-petorange/15">
+    <div class="max-w-7xl mx-auto px-3.5 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <a href="#servicos" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold border border-petorange/25 bg-white text-ink/80 hover:border-petorange hover:text-petorange transition-all whitespace-nowrap">
+        Banho &amp; Vet
+      </a>
+      <a href="#historia-tati" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold border border-petorange/25 bg-white text-ink/80 hover:border-petorange hover:text-petorange transition-all whitespace-nowrap">
+        Dra. Tati
+      </a>
+      <a href="#materia-live" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold border border-petorange/25 bg-white text-ink/80 hover:border-petorange hover:text-petorange transition-all whitespace-nowrap">
+        Portal Live
+      </a>
+      <a href="#premio" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold border border-petorange/25 bg-white text-ink/80 hover:border-petorange hover:text-petorange transition-all whitespace-nowrap">
+        TOP 2026
+      </a>
+      <a href="#horarios" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold border border-petorange/25 bg-white text-ink/80 hover:border-petorange hover:text-petorange transition-all whitespace-nowrap">
+        Horários
+      </a>
+      <a href="#localizacao" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold border border-petorange/25 bg-white text-ink/80 hover:border-petorange hover:text-petorange transition-all whitespace-nowrap">
+        Local
+      </a>
+    </div>
+  </div>
+
+  <!-- ==================== PISTA ANIMADA TOPO: PETS CORRENDO ==================== -->
+  <div aria-hidden="true" class="pointer-events-none relative pt-28 lg:pt-20 bg-gradient-to-r from-peach via-cream to-peach border-b border-petorange/15 overflow-hidden select-none">
+    <div class="h-11 relative flex items-center">
+      <div class="w-full border-b-2 border-dashed border-petorange/20"></div>
+
+      <!-- Gatinho correndo na frente -->
+      <div class="pet-runner-cat absolute left-0 top-1 flex items-center gap-1">
+        <div class="pet-sprite-bounce-delayed flex items-center">
+          <svg viewBox="0 0 64 44" class="w-10 h-7 sm:w-11 sm:h-8 drop-shadow-sm">
+            <path d="M10 24 Q2 12 8 6" fill="none" stroke="#64748B" stroke-width="4" stroke-linecap="round" class="pet-tail"/>
+            <ellipse cx="26" cy="26" rx="14" ry="9" fill="#94A3B8"/>
+            <line x1="17" y1="32" x2="14" y2="40" stroke="#64748B" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="34" y1="32" x2="39" y2="39" stroke="#64748B" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="43" cy="18" r="10" fill="#94A3B8"/>
+            <polygon points="35,11 37,2 42,9" fill="#64748B"/>
+            <polygon points="44,9 49,2 51,11" fill="#64748B"/>
+            <path d="M35 24 Q43 27 49 23" fill="none" stroke="#F47920" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="46" cy="17" r="1.6" fill="#0F172A"/>
+            <circle cx="51" cy="20" r="1.5" fill="#F472B6"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Cachorrinho correndo logo atrás -->
+      <div class="pet-runner-dog absolute left-0 top-0.5 flex items-center gap-1">
+        <div class="pet-sprite-bounce flex items-center">
+          <svg viewBox="0 0 72 46" class="w-11 h-8 sm:w-12 sm:h-9 drop-shadow-sm">
+            <path d="M12 23 Q4 14 9 8" fill="none" stroke="#D9620E" stroke-width="4.5" stroke-linecap="round" class="pet-tail"/>
+            <ellipse cx="30" cy="27" rx="16" ry="10" fill="#F47920"/>
+            <line x1="19" y1="34" x2="15" y2="42" stroke="#D9620E" stroke-width="4" stroke-linecap="round"/>
+            <line x1="39" y1="34" x2="45" y2="41" stroke="#D9620E" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="49" cy="18" r="11" fill="#F47920"/>
+            <ellipse cx="43" cy="20" rx="4" ry="7.5" transform="rotate(15 43 20)" fill="#B45309"/>
+            <path d="M40 25 Q49 28 56 24" fill="none" stroke="#0E5A8A" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="53" cy="16" r="1.8" fill="#1E242B"/>
+            <circle cx="59" cy="19.5" r="2.2" fill="#1E242B"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="inicio" class="relative py-14 sm:py-20 lg:py-24 overflow-x-clip">
+    <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-petorange/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-petblue/10 blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Coluna Texto -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-petorange/30 text-petblue text-xs font-bold shadow-sm mb-6">
+            <span class="w-2 h-2 rounded-full bg-petorange animate-pulse"></span>
+            <span>Centro de Estética &amp; Saúde Animal • Nova Mutum - MT</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] text-ink mb-5">
+            Onde o cuidado com seu pet <span class="text-petorange">nasce de um sonho.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-ink/75 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+            Banho, tosa, loja completa e consultório veterinário sob responsabilidade técnica da <strong class="text-petblue font-bold">MV Tatiana Lima (CRMV-MT 5434)</strong>. Tudo pensado com carinho para você e seu melhor amigo.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="https://wa.me/5565996843809?text=Ol%C3%A1%2C%20Pet%20Dreams!%20Gostaria%20de%20agendar%20banho%2C%20tosa%20ou%20consulta%20para%20meu%20pet."
+               target="_blank" rel="noopener noreferrer"
+               class="btn-pet w-full sm:w-auto px-8 py-4 rounded-full font-bold text-sm sm:text-base flex items-center justify-center gap-2.5">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <span>Agendar pelo WhatsApp</span>
+            </a>
+
+            <a href="#historia-tati"
+               class="w-full sm:w-auto px-7 py-4 rounded-full font-bold text-sm sm:text-base text-petblue bg-white border-2 border-petblue/20 hover:border-petblue transition-all flex items-center justify-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-petorange"></i>
+              <span>Conheça Nossa História</span>
+            </a>
+          </div>
+
+          <!-- Métricas e credenciais -->
+          <div class="mt-10 pt-8 border-t border-petorange/15 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-bold text-petorange">5 Anos</p>
+              <p class="text-xs text-ink/65 font-medium mt-0.5">Em Nova Mutum</p>
+            </div>
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-bold text-petblue">TOP 2026</p>
+              <p class="text-xs text-ink/65 font-medium mt-0.5">Prêmio Empresarial</p>
+            </div>
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-bold text-petorange">CRMV</p>
+              <p class="text-xs text-ink/65 font-medium mt-0.5">MT 5434 Ativo</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Visual: Animação Pet Dreams (Video_IA.mp4) -->
+        <div class="lg:col-span-5">
+          <div class="relative max-w-md mx-auto">
+            <div class="absolute -inset-3 rounded-[2.5rem] bg-gradient-to-tr from-petorange/30 via-amber-200/40 to-petblue/30 blur-xl"></div>
+            <div class="relative rounded-[2rem] overflow-hidden bg-white p-2.5 border border-petorange/25 shadow-2xl">
+              <video id="hero-pet-video"
+                     autoplay muted loop playsinline preload="auto"
+                     poster="logo1.jpg"
+                     class="w-full aspect-square object-cover rounded-[1.5rem] bg-cream block">
+                <source src="Video_IA.mp4" type="video/mp4" />
+              </video>
+            </div>
+
+            <!-- Selo flutuante -->
+            <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:-left-5 bg-white rounded-2xl px-4 py-3 shadow-xl border border-petorange/25 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-peach text-petorange flex items-center justify-center shrink-0">
+                <i data-lucide="heart" class="w-5 h-5 fill-petorange"></i>
+              </div>
+              <div>
+                <p class="font-display font-bold text-sm text-ink leading-tight">Sempre com você e seu pet!</p>
+                <p class="text-[11px] text-ink/60">MV Tatiana Lima • CRMV-MT 5434</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SERVIÇOS & CONTATO POR ÁREA ==================== -->
+  <section id="servicos" class="py-20 bg-white border-t border-petorange/10 overflow-x-clip">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-petorange">Cuidado Completo</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink mt-2 mb-3">
+          Estética, Saúde e <span class="text-petblue">Bem-Estar Animal</span>
+        </h2>
+        <p class="text-sm sm:text-base text-ink/70">
+          Escolha o atendimento que o seu pet precisa e fale direto com nossa equipe pelo WhatsApp para tirar dúvidas ou reservar seu horário.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1: Banho & Tosa -->
+        <div class="pet-card rounded-3xl p-6 flex flex-col justify-between reveal">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-peach text-petorange flex items-center justify-center mb-5">
+              <i data-lucide="sparkles" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-ink mb-2">Banho &amp; Tosa</h3>
+            <p class="text-sm text-ink/70 leading-relaxed mb-6">
+              Higiene completa, hidratação, desembolo e tosa higiênica ou na tesoura/máquina com produtos seguros e manejo carinhoso.
+            </p>
+          </div>
+          <a href="https://wa.me/5565996843809?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20*Banho%20e%20Tosa*%20na%20Pet%20Dreams."
+             target="_blank" rel="noopener noreferrer"
+             class="w-full py-3 px-4 rounded-xl bg-peach hover:bg-petorange text-petorange hover:text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-1.5">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Agendar Banho / Tosa</span>
+          </a>
+        </div>
+
+        <!-- Card 2: Consultório Veterinário -->
+        <div class="pet-card rounded-3xl p-6 flex flex-col justify-between reveal" style="transition-delay: 80ms;">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-sky-50 text-petblue flex items-center justify-center mb-5">
+              <i data-lucide="stethoscope" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-ink mb-2">Consultório Veterinário</h3>
+            <p class="text-sm text-ink/70 leading-relaxed mb-6">
+              Consultas clínicas, vacinação, prevenção e acompanhamento de saúde com a <strong>MV Tatiana Lima (CRMV-MT 5434)</strong>.
+            </p>
+          </div>
+          <a href="https://wa.me/5565996843809?text=Ol%C3%A1!%20Gostaria%20de%20informações%20sobre%20*Consulta%20Veterin%C3%A1ria*%20com%20a%20Dra.%20Tatiana."
+             target="_blank" rel="noopener noreferrer"
+             class="w-full py-3 px-4 rounded-xl bg-sky-50 hover:bg-petblue text-petblue hover:text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-1.5">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Falar com Veterinária</span>
+          </a>
+        </div>
+
+        <!-- Card 3: Planos & Rotina de Cuidados -->
+        <div class="pet-card rounded-3xl p-6 flex flex-col justify-between reveal" style="transition-delay: 160ms;">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-peach text-petorange flex items-center justify-center mb-5">
+              <i data-lucide="calendar-heart" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-ink mb-2">Pacotes de Banho</h3>
+            <p class="text-sm text-ink/70 leading-relaxed mb-6">
+              Mantenha seu pet sempre limpo, cheiroso e acompanhado de perto com pacotes periódicos adaptados ao porte e pelagem.
+            </p>
+          </div>
+          <a href="https://wa.me/5565996843809?text=Ol%C3%A1!%20Tenho%20d%C3%BAvida%20sobre%20os%20*Pacotes%20de%20Banho*%20da%20Pet%20Dreams."
+             target="_blank" rel="noopener noreferrer"
+             class="w-full py-3 px-4 rounded-xl bg-peach hover:bg-petorange text-petorange hover:text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-1.5">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Consultar Pacotes</span>
+          </a>
+        </div>
+
+        <!-- Card 4: Loja Pet -->
+        <div class="pet-card rounded-3xl p-6 flex flex-col justify-between reveal" style="transition-delay: 240ms;">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-sky-50 text-petblue flex items-center justify-center mb-5">
+              <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-ink mb-2">Loja Pet &amp; Nutrição</h3>
+            <p class="text-sm text-ink/70 leading-relaxed mb-6">
+              Rações selecionadas, petiscos, brinquedos, acessórios e itens de cuidado recomendados para o dia a dia do seu animal.
+            </p>
+          </div>
+          <a href="https://wa.me/5565996843809?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20produtos%20da%20*Loja%20Pet%20Dreams*."
+             target="_blank" rel="noopener noreferrer"
+             class="w-full py-3 px-4 rounded-xl bg-sky-50 hover:bg-petblue text-petblue hover:text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-1.5">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Consultar Produtos</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== HISTÓRIA DA DRA. TATIANA LIMA (VÍDEO 9:16) ==================== -->
+  <section id="historia-tati" class="py-24 bg-cream border-t border-petorange/10 overflow-x-clip">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-[2.25rem] p-6 sm:p-12 bg-white border border-petorange/20 shadow-xl reveal">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+
+          <!-- Player do vídeo da Dra. Tatiana Lima em 9:16 -->
+          <div class="lg:col-span-5">
+            <div class="max-w-[330px] sm:max-w-[350px] mx-auto rounded-3xl overflow-hidden border-2 border-petorange/30 bg-ink shadow-2xl aspect-[9/16]">
+              <video controls
+                     playsinline
+                     preload="metadata"
+                     poster="logo1.jpg"
+                     class="w-full h-full object-cover bg-ink block">
+                <source src="medica_veterinaria_Tatiana_Lima.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <p class="text-center text-xs text-ink/60 mt-3 font-medium">
+              Dra. Tatiana Lima Duarte • Médica Veterinária (UFMT) • CRMV-MT 5434
+            </p>
+          </div>
+
+          <!-- Texto da postagem e trajetória -->
+          <div class="lg:col-span-7">
+            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-petorange">
+              <i data-lucide="heart" class="w-4 h-4"></i> Prazer, eu sou a Tati
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink mt-2 mb-5 leading-tight">
+              A história por trás da <span class="text-petblue">Pet Dreams</span>
+            </h2>
+
+            <div class="space-y-4 text-sm sm:text-base text-ink/80 leading-relaxed bg-peach/55 p-6 rounded-2xl border border-petorange/15">
+              <p>
+                “Depois de quase 5 anos vivendo a Pet Dreams todos os dias, eu me dei conta de uma coisa: muita gente sabe quem eu sou… mas pouca gente realmente me conhece.”
+              </p>
+              <p>
+                “Por trás da veterinária, da empresária, da mulher que aparece nas histórias, que vende, atende, resolve problemas e está sempre pensando no próximo passo da loja, existe uma história. Existem sonhos, escolhas, renúncias, medos, fé, recomendações e, principalmente, muito amor por tudo o que construímos até aqui.”
+              </p>
+              <p>
+                “A Pet Dreams não é apenas o meu trabalho. Ela carrega muito de quem eu sou, do profissional que escolheu ser e da forma como acredito que cada vida deve ser cuidada. Então hoje eu resolvi fazer diferente: não vim apresentar um produto ou um serviço. Vim me apresentar. Pra quem já me conhece, talvez seja uma oportunidade de me conhecer um pouquinho mais. E pra quem chegou agora: <strong>prazer, eu sou a Tati. E essa é uma parte da minha história.</strong>”
+              </p>
+            </div>
+
+            <div class="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+              <a href="https://wa.me/5565996843809?text=Ol%C3%A1%2C%20Dra.%20Tatiana!%20Vi%20sua%20hist%C3%B3ria%20no%20site%20da%20Pet%20Dreams%20e%20gostaria%20de%20agendar%20um%20atendimento."
+                 target="_blank" rel="noopener noreferrer"
+                 class="btn-pet px-7 py-4 rounded-full font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Falar com a Equipe no WhatsApp</span>
+              </a>
+
+              <a href="https://www.instagram.com/medvettatiana.lima/"
+                 target="_blank" rel="noopener noreferrer"
+                 class="px-6 py-4 rounded-full font-bold text-xs sm:text-sm text-petblue border border-petblue/25 bg-cream hover:border-petblue transition-all flex items-center justify-center gap-2">
+                <span>@medvettatiana.lima</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FAIXA INTERMEDIÁRIA DE PETS CORRENDO ==================== -->
+  <div aria-hidden="true" class="pointer-events-none relative bg-peach/70 border-y border-petorange/15 overflow-hidden select-none">
+    <div class="h-10 relative flex items-center">
+      <div class="w-full border-b border-dashed border-petblue/20"></div>
+
+      <!-- Gatinho correndo no sentido inverso -->
+      <div class="pet-runner-cat-alt absolute left-0 top-1 flex items-center">
+        <div class="pet-sprite-bounce-delayed flex items-center">
+          <svg viewBox="0 0 64 44" class="w-9 h-7 sm:w-10 sm:h-7">
+            <path d="M10 24 Q2 12 8 6" fill="none" stroke="#64748B" stroke-width="4" stroke-linecap="round" class="pet-tail"/>
+            <ellipse cx="26" cy="26" rx="14" ry="9" fill="#94A3B8"/>
+            <line x1="17" y1="32" x2="14" y2="40" stroke="#64748B" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="34" y1="32" x2="39" y2="39" stroke="#64748B" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="43" cy="18" r="10" fill="#94A3B8"/>
+            <polygon points="35,11 37,2 42,9" fill="#64748B"/>
+            <polygon points="44,9 49,2 51,11" fill="#64748B"/>
+            <path d="M35 24 Q43 27 49 23" fill="none" stroke="#0E5A8A" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="46" cy="17" r="1.6" fill="#0F172A"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Cachorrinho correndo logo atrás -->
+      <div class="pet-runner-dog-alt absolute left-0 top-0.5 flex items-center">
+        <div class="pet-sprite-bounce flex items-center">
+          <svg viewBox="0 0 72 46" class="w-10 h-7 sm:w-11 sm:h-8">
+            <path d="M12 23 Q4 14 9 8" fill="none" stroke="#D9620E" stroke-width="4.5" stroke-linecap="round" class="pet-tail"/>
+            <ellipse cx="30" cy="27" rx="16" ry="10" fill="#F47920"/>
+            <line x1="19" y1="34" x2="15" y2="42" stroke="#D9620E" stroke-width="4" stroke-linecap="round"/>
+            <line x1="39" y1="34" x2="45" y2="41" stroke="#D9620E" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="49" cy="18" r="11" fill="#F47920"/>
+            <ellipse cx="43" cy="20" rx="4" ry="7.5" transform="rotate(15 43 20)" fill="#B45309"/>
+            <path d="M40 25 Q49 28 56 24" fill="none" stroke="#0E5A8A" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="53" cy="16" r="1.8" fill="#1E242B"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MATÉRIA PORTAL LIVE ==================== -->
+  <section id="materia-live" class="py-24 bg-white border-t border-petorange/10 overflow-x-clip">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-[2.25rem] p-6 sm:p-12 bg-cream border border-petblue/20 shadow-xl reveal">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+
+          <!-- Capa / Matéria Portal Live (portal_live.jpg) -->
+          <div class="lg:col-span-5">
+            <div class="max-w-[360px] mx-auto rounded-3xl overflow-hidden border-2 border-petblue/25 bg-white shadow-2xl">
+              <img src="portal_live.jpg"
+                   alt="Matéria Portal Live - Pet Dreams Centro de Estética e Saúde Animal com Tatiana Lima"
+                   class="w-full h-auto object-cover block" />
+            </div>
+          </div>
+
+          <!-- Texto da matéria e diferenciais -->
+          <div class="lg:col-span-7">
+            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-petblue">
+              <i data-lucide="newspaper" class="w-4 h-4 text-petorange"></i> Destaque na Mídia • Portal Live
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink mt-2 mb-5 leading-tight">
+              Saúde e estética integradas com <span class="text-petorange">olhar clínico</span>
+            </h2>
+
+            <blockquote class="border-l-4 border-petorange pl-5 py-2 mb-5 bg-white/80 rounded-r-2xl">
+              <p class="text-sm sm:text-base text-ink/85 leading-relaxed">
+                “Além de ser uma estratégia de branding que deu muito certo, criei amizades e conexões reais. Toda semana levo informações que educam os membros sobre o universo pet”, afirma. Para ela, o networking no BNI foi fundamental para transformar a Pet Dreams em uma referência de mercado, provando que uma história bem contada e um serviço de excelência são a chave para o crescimento sustentável.
+              </p>
+            </blockquote>
+
+            <p class="text-sm sm:text-base text-ink/80 leading-relaxed mb-6">
+              Diferente de um banho e tosa convencional, a <strong>Pet Dreams</strong> se posiciona como um <strong>Centro de Estética e Saúde Animal</strong>, tendo o <strong>olhar clínico</strong> como grande diferencial — unindo a experiência de quem trocou a carreira de gestora em Cuiabá pelo empreendedorismo em Nova Mutum, com uma boutique exclusiva (divãs, hidratantes e petiscos 100% naturais).
+            </p>
+
+            <div class="grid sm:grid-cols-2 gap-3.5 mb-7 text-xs sm:text-sm text-ink/80">
+              <div class="p-3.5 rounded-2xl bg-white border border-petorange/15 flex items-center gap-2.5">
+                <i data-lucide="activity" class="w-4 h-4 text-petorange shrink-0"></i>
+                <span><strong>Olhar clínico</strong> aliado à estética animal</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white border border-petblue/15 flex items-center gap-2.5">
+                <i data-lucide="users" class="w-4 h-4 text-petblue shrink-0"></i>
+                <span>Conexões reais e educação pet no <strong>BNI</strong></span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white border border-petblue/15 flex items-center gap-2.5">
+                <i data-lucide="sparkles" class="w-4 h-4 text-petblue shrink-0"></i>
+                <span><strong>Saúde e estética integradas</strong> no dia a dia</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white border border-petorange/15 flex items-center gap-2.5">
+                <i data-lucide="gift" class="w-4 h-4 text-petorange shrink-0"></i>
+                <span>Boutique com <strong>divãs, hidratantes e petiscos 100% naturais</strong></span>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+              <a href="https://www.instagram.com/p/Dajn7KTgiry/"
+                 target="_blank" rel="noopener noreferrer"
+                 class="btn-pet-blue px-7 py-4 rounded-full font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2">
+                <span>Ler Matéria no Portal Live</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+
+              <a href="https://wa.me/5565996843809?text=Ol%C3%A1!%20Vi%20a%20mat%C3%A9ria%20do%20Portal%20Live%20sobre%20a%20Pet%20Dreams%20e%20gostaria%20de%20conhecer%20melhor%20os%20servi%C3%A7os."
+                 target="_blank" rel="noopener noreferrer"
+                 class="btn-pet px-7 py-4 rounded-full font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Falar no WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PRÊMIO TOP EMPRESARIAL 2026 ==================== -->
+  <section id="premio" class="py-24 bg-cream border-t border-petorange/10 overflow-x-clip">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-[2.25rem] p-6 sm:p-12 bg-gradient-to-br from-amber-50/90 via-white to-peach/70 border border-petgold/40 shadow-xl reveal">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+
+          <div class="lg:col-span-7 order-2 lg:order-1">
+            <div class="mb-6 max-w-[230px]">
+              <img src="logo-top-empresarial-2026.png"
+                   alt="Selo TOP Empresarial 2026"
+                   class="w-full h-auto object-contain" />
+            </div>
+
+            <span class="text-xs font-bold uppercase tracking-[0.24em] text-amber-800">Reconhecimento • Nova Mutum - MT</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink mt-2 mb-4 leading-tight">
+              Destaque no <span class="text-amber-700">TOP Empresarial 2026</span>
+            </h2>
+
+            <p class="text-base text-ink/80 leading-relaxed mb-6">
+              Um reconhecimento que celebra a confiança dos tutores de Nova Mutum e a dedicação diária da <strong>Dra. Tatiana Lima</strong> e de toda a equipe da <strong>Pet Dreams</strong> em oferecer estética animal e atendimento veterinário com excelência, carinho e responsabilidade.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+              <a href="https://www.instagram.com/p/DgVI9EHoYBz/?img_index=3"
+                 target="_blank" rel="noopener noreferrer"
+                 class="btn-pet-blue px-7 py-4 rounded-full font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2">
+                <span>Ver Publicação no Instagram</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+
+              <a href="https://www.instagram.com/petdreamsmutum/"
+                 target="_blank" rel="noopener noreferrer"
+                 class="px-6 py-4 rounded-full font-bold text-xs sm:text-sm text-ink bg-white border border-petgold/40 hover:border-petorange transition-all flex items-center justify-center gap-2">
+                <span>Seguir @petdreamsmutum</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 order-1 lg:order-2">
+            <div class="relative max-w-sm mx-auto">
+              <div class="absolute -inset-2.5 rounded-[2rem] bg-gradient-to-tr from-amber-400/35 to-petorange/25 blur-lg"></div>
+              <div class="relative rounded-[1.75rem] overflow-hidden border-2 border-petgold/50 shadow-2xl bg-white">
+                <img src="top_empresarial.jpg"
+                     alt="Dra. Tatiana Lima com troféu TOP Empresarial 2026"
+                     class="w-full h-auto object-cover block" />
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HORÁRIO DE FUNCIONAMENTO ==================== -->
+  <section id="horarios" class="py-20 bg-white border-t border-petorange/10 overflow-x-clip">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="text-center mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.24em] text-petorange">Atendimento</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink mt-2">
+          Horário de Funcionamento
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 text-center">
+        <div class="pet-card rounded-3xl p-7">
+          <div class="w-11 h-11 rounded-2xl bg-peach text-petorange flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="sun" class="w-5 h-5"></i>
+          </div>
+          <p class="font-display text-lg font-bold text-petblue mb-1">Terça a Sábado • Manhã</p>
+          <p class="text-xl font-bold text-ink">07h30 às 11h30</p>
+        </div>
+
+        <div class="pet-card rounded-3xl p-7">
+          <div class="w-11 h-11 rounded-2xl bg-peach text-petorange flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="clock" class="w-5 h-5"></i>
+          </div>
+          <p class="font-display text-lg font-bold text-petblue mb-1">Terça a Sábado • Tarde</p>
+          <p class="text-xl font-bold text-ink">13h30 às 17h30</p>
+        </div>
+
+        <div class="rounded-3xl p-7 bg-cream border border-slate-200">
+          <div class="w-11 h-11 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="moon" class="w-5 h-5"></i>
+          </div>
+          <p class="font-display text-lg font-bold text-ink/60 mb-1">Domingos e Segundas</p>
+          <p class="text-xl font-bold text-ink/45">Fechado</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTATO COMERCIAL, LOCALIZAÇÃO & RODAPÉ ==================== -->
+  <footer id="localizacao" class="bg-cream border-t border-petorange/15 pt-20 pb-12 overflow-x-clip">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center pb-14 border-b border-petorange/15">
+
+        <!-- Selo Contato Comercial (logo2_whatsapp.jfif) + Links -->
+        <div class="lg:col-span-6 flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
+          <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full overflow-hidden border-2 border-petorange/30 shadow-lg shrink-0 bg-white">
+            <img src="logo2_whatsapp.jfif"
+                 alt="Pet Dreams Contato Comercial"
+                 onerror="this.src='logo1.jpg'"
+                 class="w-full h-full object-cover" />
+          </div>
+
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-petorange">Fale Conosco</span>
+            <h3 class="font-display text-2xl font-bold text-ink mt-1 mb-2">Pet Dreams</h3>
+            <p class="text-sm text-ink/70 leading-relaxed mb-5">
+              Centro de estética e consultório veterinário em Nova Mutum - MT. Responsável técnica: <strong>MV Tatiana Lima (CRMV-MT 5434)</strong>.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+              <a href="https://wa.me/5565996843809?text=Ol%C3%A1%2C%20Pet%20Dreams!%20Gostaria%20de%20atendimento."
+                 target="_blank" rel="noopener noreferrer"
+                 class="btn-pet px-4 py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
+                <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                <span>(65) 99684-3809</span>
+              </a>
+
+              <a href="https://www.instagram.com/petdreamsmutum/"
+                 target="_blank" rel="noopener noreferrer"
+                 class="px-4 py-2.5 rounded-full bg-white hover:bg-peach border border-petorange/25 text-xs font-bold text-ink inline-flex items-center gap-1.5 transition-all">
+                <span>@petdreamsmutum</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Localização Google Maps -->
+        <div class="lg:col-span-6">
+          <div class="rounded-3xl p-7 bg-white border border-petblue/20 flex flex-col justify-between h-full">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-petblue flex items-center gap-2 mb-2">
+                <i data-lucide="map-pin" class="w-4 h-4 text-petorange"></i> Onde Estamos
+              </span>
+              <p class="font-display text-2xl text-ink font-bold">
+                Nova Mutum - Mato Grosso
+              </p>
+              <p class="text-sm text-ink/70 mt-1 mb-6">
+                Terça a Sábado: 07h30 às 11h30 e 13h30 às 17h30
+              </p>
+            </div>
+
+            <a href="https://maps.app.goo.gl/UbnTHYN1ewUXCwSM6"
+               target="_blank" rel="noopener noreferrer"
+               class="btn-pet-blue w-full py-3.5 px-5 rounded-2xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2">
+              <i data-lucide="navigation" class="w-4 h-4"></i>
+              <span>Abrir Localização no Google Maps</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink/55">
+        <p>© <span id="current-year">2026</span> Pet Dreams • Centro de Estética e Consultório Veterinário. Todos os direitos reservados.</p>
+        <p>MV Tatiana Lima • CRMV-MT 5434 • Nova Mutum - MT</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+    const yearEl = document.getElementById('current-year');
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
+    }
+
+    // Garante reprodução automática do vídeo da IA no hero
+    const heroPetVideo = document.getElementById('hero-pet-video');
+    function playPetVideo() {
+      if (!heroPetVideo) return;
+      heroPetVideo.muted = true;
+      const p = heroPetVideo.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    }
+    window.addEventListener('load', playPetVideo);
+    document.addEventListener('touchstart', playPetVideo, { once: true, passive: true });
+
+    // Trilha de patinhas ao passar o mouse (e tocar na tela)
+    let lastPawTime = 0;
+    let lastX = null;
+    let lastY = null;
+    let pawStep = 0;
+
+    function spawnPawAt(x, y, angleDeg = 0) {
+      const paw = document.createElement('div');
+      paw.className = 'trail-paw text-petorange';
+      paw.style.left = `${x}px`;
+      paw.style.top = `${y}px`;
+      paw.style.setProperty('--paw-angle', `${angleDeg}deg`);
+      paw.innerHTML = `
+        <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current">
+          <circle cx="6.5" cy="8.5" r="2"/>
+          <circle cx="10.5" cy="6" r="2"/>
+          <circle cx="14.5" cy="6" r="2"/>
+          <circle cx="18" cy="8.5" r="2"/>
+          <path d="M12 11c-3.2 0-5.5 2.1-5.5 4.5 0 1.6 1.2 2.5 2.7 2.5 1 0 1.8-.4 2.8-.4s1.8.4 2.8.4c1.5 0 2.7-.9 2.7-2.5 0-2.4-2.3-4.5-5.5-4.5z"/>
+        </svg>
+      `;
+      document.body.appendChild(paw);
+      setTimeout(() => paw.remove(), 1300);
+    }
+
+    function handlePointerTrail(clientX, clientY) {
+      const now = Date.now();
+      if (now - lastPawTime < 110) return;
+
+      let angle = 0;
+      if (lastX !== null && lastY !== null) {
+        const dx = clientX - lastX;
+        const dy = clientY - lastY;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 26) return;
+        angle = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+      }
+
+      lastPawTime = now;
+      lastX = clientX;
+      lastY = clientY;
+      pawStep += 1;
+
+      const offset = pawStep % 2 === 0 ? 5 : -5;
+      spawnPawAt(clientX + offset, clientY + offset, angle);
+    }
+
+    window.addEventListener('mousemove', (e) => {
+      handlePointerTrail(e.clientX, e.clientY);
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches && e.touches[0]) {
+        handlePointerTrail(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    // Animação reveal ao rolar
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Barra de progresso
+    const scrollProgressBar = document.getElementById('scroll-progress-bar');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY || window.pageYOffset;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(Math.max((scrollTop / docHeight) * 100, 0), 100) : 0;
+      if (scrollProgressBar) scrollProgressBar.style.width = `${progress}%`;
+    }, { passive: true });
+  </script>
+</body>
+</html>
