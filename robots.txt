@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jlde-collab.github.io/site-Pet-Dreams/sitemap.xml
